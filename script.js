@@ -34,3 +34,26 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     box.style.setProperty("--rx", `${-y * 40}deg`);
   });
 }
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const field = document.createElement("div");
+  field.className = "petal-field";
+  field.setAttribute("aria-hidden", "true");
+  const colors = ["#ffc2dc", "#ffa8cc", "#ffd9e8", "#ff9dc4"];
+  const count = window.innerWidth < 700 ? 22 : 42;
+
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("i");
+    const size = 7 + Math.random() * 10;               // bigger = closer
+    p.className = "fp";
+    p.style.setProperty("--x", Math.random() * 100 + "vw");
+    p.style.setProperty("--s", size.toFixed(1) + "px");
+    p.style.setProperty("--t", (11 + Math.random() * 12).toFixed(1) + "s");
+    p.style.setProperty("--d", "-" + (Math.random() * 22).toFixed(1) + "s");
+    p.style.setProperty("--dx", (Math.random() * 40 - 28).toFixed(1) + "vw");
+    p.style.setProperty("--c", colors[i % colors.length]);
+    p.style.setProperty("--o", (0.45 + (size - 7) / 17 * 0.5).toFixed(2));
+    if (size < 9) p.style.filter = "blur(.6px)";
+    field.appendChild(p);
+  }
+  document.body.prepend(field);
+}
