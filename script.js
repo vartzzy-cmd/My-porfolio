@@ -21,3 +21,16 @@ tabs.forEach((tab, i) => {
     label.textContent = String(i + 1).padStart(2, "0");
   });
 });
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const box = document.querySelector(".sq-box");
+  const wrap = document.querySelector(".sq-wrap");
+  window.addEventListener("pointermove", (e) => {
+    const r = wrap.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+    const y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+    box.classList.add("live");
+    box.style.setProperty("--ry", `${x * 40}deg`);
+    box.style.setProperty("--rx", `${-y * 40}deg`);
+  });
+}
