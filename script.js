@@ -57,3 +57,24 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   }
   document.body.prepend(field);
 }
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const av = document.querySelector(".avatar");
+  const fx = av && av.querySelector(".avatar-fx");
+  const photo = av && av.querySelector(".avatar-photo");
+  if (fx && photo) {
+    window.addEventListener("pointermove", (e) => {
+      const r = av.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
+      const cl = (v) => Math.max(-1, Math.min(1, v));
+      fx.style.setProperty("--ay", `${cl(dx) * 22}deg`);
+      fx.style.setProperty("--ax", `${-cl(dy) * 22}deg`);
+      photo.style.setProperty("--gx", `${50 + cl(dx) * 40}%`);
+      photo.style.setProperty("--gy", `${50 + cl(dy) * 40}%`);
+    });
+    document.documentElement.addEventListener("pointerleave", () => {
+      fx.style.setProperty("--ax", "0deg");
+      fx.style.setProperty("--ay", "0deg");
+    });
+  }
+}
