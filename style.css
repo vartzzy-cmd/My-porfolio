@@ -22,3 +22,12 @@ body {
 }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 3px; }
+
+.topnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; justify-content: center; gap: 22px; padding: 22px 20px 14px;
+  background: linear-gradient(var(--bg) 60%, transparent);
+  font-family: 'Geist Mono', monospace; font-size: 13px;
+}
+.topnav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.topnav a:hover { color: var(--fg); }
